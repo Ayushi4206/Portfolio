@@ -1,0 +1,492 @@
+/* ===== Colours and base: change the colour variables here ===== */
+:root {
+  --k: #07080c;
+  --w: #f4f4f2;
+  --d: #9a9ca3;
+  --b: #84afe5;
+  --deep: #2f66b8;
+  --in: 34%;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--k);
+  color: var(--w);
+  font: 16px/1.6 'Inter Tight Variable',sans-serif;
+}
+
+h1,
+h2,
+.wordmark,
+.stat-number,
+.counter,
+.tab-number,
+.featured-number,
+.dial-year,
+blockquote,
+.pill,
+dd {
+  font-family: 'Newsreader Variable',serif;
+  font-weight: 400;
+}
+
+h2 {
+  font-size: clamp(34px,4.4vw,68px);
+  line-height: 1.05;
+}
+
+em {
+  color: var(--b);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.label {
+  font: 11px 'Space Mono',monospace;
+  text-transform: uppercase;
+  letter-spacing: .2em;
+}
+
+p.label:before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--b);
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+p.label:after {
+  content: '';
+  display: inline-block;
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+  opacity: .4;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.sig {
+  display: block;
+  font: 40px 'Mrs Saint Delafield',cursive;
+  font-style: normal;
+}
+
+/* ===== Top bar ===== */
+nav {
+  position: fixed;
+  z-index: 20;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 4vw;
+  mix-blend-mode: difference;
+}
+
+nav div {
+  display: flex;
+  gap: 28px;
+}
+
+.wordmark {
+  font-size: 24px;
+}
+
+.wordmark-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 6px;
+  background: var(--b);
+}
+
+/* ===== HERO ===== */
+#hero {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+#hero canvas,
+.shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.shade {
+  background: radial-gradient(transparent 25%,var(--k));
+}
+
+#hero>img {
+  position: absolute;
+  bottom: 0;
+  left: 54%;
+  height: 88%;
+  transform: translateX(-50%);
+}
+
+/* ===== Hero text ===== */
+.intro {
+  position: absolute;
+  left: 4vw;
+  top: 34%;
+}
+
+h1 {
+  font-size: clamp(40px,4.6vw,64px);
+  line-height: 1.05;
+}
+
+h1 span {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 4px;
+}
+
+h1 em {
+  display: block;
+  font-style: normal;
+  color: var(--w);
+}
+
+.pill {
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  margin-top: 24px;
+  padding: 8px 8px 8px 22px;
+  border: 0;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--k);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.pill-arrow {
+  text-decoration: none;
+  background: var(--k);
+  color: #fff;
+  border-radius: 99px;
+  padding: 2px 11px;
+}
+
+blockquote {
+  position: absolute;
+  right: 4vw;
+  bottom:10vh;
+  max-width: 280px;
+  color: var(--d);
+  font-size: 22px;
+}
+
+blockquote strong {
+  color: #fff;
+}
+
+/* ===== WHY door section (also shared curve edge) ===== */
+#why,
+/* ===== CONTACT ===== */
+#contact {
+  position: relative;
+  z-index: 2;
+  background: var(--k);
+}
+
+.curve {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 0;
+  width: 100%;
+  height: 8vh;
+  fill: var(--k);
+}
+
+#why .curve {
+  fill: var(--b);
+}
+
+/* ===== Door stage ===== */
+.stage {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.stage>* {
+  position: absolute;
+}
+
+.ghost {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 36vw!important;
+  color: transparent;
+  -webkit-text-stroke: 1px #ffffff22;
+}
+
+.panel {
+  inset: 0;
+  background: repeating-linear-gradient(90deg,#0000 0 calc(25% - 1px),#fff2 0 25%),var(--b);
+}
+
+.inside {
+  left: var(--in);
+  right: var(--in);
+  top: 30%;
+  text-align: center;
+  color: var(--k);
+  padding: 0 16px;
+  opacity: 0;
+}
+
+.inside h2 {
+  font-size: clamp(28px,3vw,48px);
+}
+
+.inside em {
+  color: #10284f;
+}
+
+.door-stats {
+  inset: 14% 5% 12%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: space-between;
+  opacity: 0;
+}
+
+.door-stats p {
+  width: 22vw;
+}
+
+.door-stats p:nth-child(even) {
+  justify-self: end;
+  text-align: right;
+}
+
+.door-stats .stat-number {
+  display: block;
+  font-size: 6vw;
+  line-height: 1;
+}
+
+.door-stats p:after {
+  content: '';
+  display: block;
+  height: 1px;
+  background: var(--b);
+  width: 100%;
+}
+
+/* ===== About panel ===== */
+.about {
+  inset: 0;
+  background: var(--w);
+  color: var(--k);
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 5vw;
+  align-items: center;
+  padding: 80px 7vw;
+  visibility: hidden;
+}
+
+.about em {
+  color: var(--deep);
+}
+
+figure {
+  text-align: center;
+}
+
+figure img {
+  width: 100%;
+  height: 76vh;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 999px 999px 0 0;
+  background: var(--b);
+}
+
+dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+dt {
+  font: 11px 'Space Mono',monospace;
+  text-transform: uppercase;
+}
+
+dd {
+  font-size: 21px;
+}
+
+/* ===== Door leaves ===== */
+.door {
+  left: var(--in);
+  right: var(--in);
+  top: 18%;
+  bottom: 14%;
+  display: flex;
+  perspective: 1200px;
+  visibility: hidden;
+}
+
+.door span {
+  flex: 1;
+  background: var(--b);
+  border-radius: 999px 0 0 0;
+  transform-origin: left;
+  box-shadow: inset 0 0 0 1px #fff6;
+}
+
+.door span+span {
+  border-radius: 0 999px 0 0;
+  transform-origin: right;
+}
+
+.hint {
+  bottom: 4%;
+  width: 100%;
+  text-align: center;
+}
+
+#contact {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 22px;
+  padding: 60px 20px;
+}
+
+.links {
+  display: flex;
+  gap: 24px;
+}
+
+@media(max-width:760px) {
+  :root {
+    --in: 14%;
+  }
+  nav div {
+    gap: 14px;
+  }
+  #hero>img {
+    height: 64%;
+  }
+  .intro {
+    top: 14%;
+  }
+  blockquote {
+    font-size: 16px;
+    max-width: 170px;
+  }
+  .door-stats .stat-number {
+    font-size: 40px;
+  }
+  .door-stats p {
+    width: 36vw;
+  }
+  .about {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 64px 20px 16px;
+    align-content: center;
+  }
+  figure img {
+    width: 150px;
+    height: 180px;
+  }
+  dl {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .inside {
+    top: 34%;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .stage {
+    height: auto;
+  }
+  .stage>* {
+    position: static;
+  }
+  .ghost,
+  .panel,
+  .door,
+  .hint,
+  .stage>.curve {
+    display: none!important;
+  }
+  .inside,
+  .door-stats {
+    opacity: 1;
+    color: var(--w);
+    padding: 60px 5%;
+  }
+  .about {
+    visibility: visible;
+    min-height: 100svh;
+  }
+}
+
+@media(max-width:760px) {
+  nav div {
+    gap: 8px;
+    font-size: 11px;
+  }
+  nav {
+    padding: 16px 12px;
+  }
+  .wordmark {
+    font-size: 17px;
+  }
+}
+
+.door span {
+  position: relative;
+}
+
+.door span:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #000;
+  opacity: var(--dk,0);
+}
+
+.panel,
+.about {
+  will-change: clip-path;
+}
+
+.shade {
+  background: linear-gradient(90deg,#07080ccc,#0000 52%),radial-gradient(transparent 40%,var(--k));
+}

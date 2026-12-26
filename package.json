@@ -1,0 +1,1 @@
+{"type":"module","scripts":{"dev":"vite","build":"vite build"},"dependencies":{"gsap":"^3.12.5","lenis":"^1.1.0","three":"^0.160.0","@fontsource-variable/newsreader":"^5","@fontsource-variable/inter-tight":"^5","@fontsource/space-mono":"^5","@fontsource/mrs-saint-delafield":"^5"},"devDependencies":{"vite":"^5"}}
