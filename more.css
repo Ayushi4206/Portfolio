@@ -78,7 +78,7 @@ h3 {
 }
 
 .caption button,
-.tabs .tab-numberutton {
+.tabs button {
   background: none;
   border: 0;
   color: inherit;

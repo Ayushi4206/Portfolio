@@ -15,10 +15,34 @@ const pin = (id, screens, fn) => !still&&ST.create({trigger:`#${id} .pinned-stag
 const map = (a, f) => a.map(f).join(''), pad = n => String(n).padStart(2, '0'), near = (p, n) => Math.min(n-1, Math.floor(p*n));
 
 // WORK: your films. Each row = [kind, title, one line, video number (public/m/N.mp4)]
-const W = [['Vendor compliance', 'SpecShield AI', 'Checks vendor submissions against buyer specifications.', 2], ['Prediction interface', 'Telecom Churn Prediction', 'Customer details in, churn prediction out.', 1], ['Web application', 'Movie Explorer', 'Browse and explore movie data.', 3]];
+const W = [['AI delivery agent', 'NDR Rescue', 'Helps rescue failed cash-on-delivery orders over chat.', 4], ['Vendor compliance', 'SpecShield AI', 'Checks vendor submissions against buyer specifications.', 2], ['Prediction interface', 'Telecom Churn Prediction', 'Customer details in, churn prediction out.', 1], ['Web application', 'Movie Explorer', 'Browse and explore movie data.', 3]];
 // WORK DETAILS: shown when someone clicks "View project". One entry per film, in the same order as W above.
 // Leave a field out (or make it empty) and that block is not shown.
 const workDetails = [
+  {
+    // NDR Rescue
+    idea: 'Failed cash-on-delivery orders often end up returned to the seller. I built NDR Rescue to follow up with customers over chat and record what they want to happen next.',
+    whatItDoes: [
+      'Opens the conversation according to why the delivery failed.',
+      'Chats in English, Hinglish, Hindi or Tamil on a simulated WhatsApp.',
+      'Reschedules, updates an address, switches to prepaid or cancels, after the customer confirms.',
+      'Sends at most one reminder and stops when a customer types STOP.',
+      'Gives the ops team a live queue, human takeover and an audit timeline for each shipment.',
+      'Lets ops set each brand\'s tone, allowed actions and languages.',
+      'Offers a simulated voice call if chat goes unanswered.'
+    ],
+    howItWorks: [
+      'Python rules handle opt-outs, mask phone numbers and flat numbers before text reaches the model, and block refund or discount promises.',
+      'Gemini reads the customer\'s intent and writes replies.',
+      'Pincodes are checked before an address is updated.',
+      'Confirmed changes are written back to a mock transport management system.',
+      'Calls to that system are rate-limited and retried, with keys that prevent duplicate bookings.'
+    ],
+    techStack: ['Python', 'FastAPI', 'Gemini API', 'SQLite', 'HTML5', 'JavaScript', 'Tailwind CSS', 'Pytest', 'Vercel'],
+    myRole: 'Designed and built it end to end.',
+    githubLink: 'https://github.com/Ayushi4206/dellivery-ndr-rescue',
+    liveLink: 'https://dellivery-ndr-rescue-nu-coral.vercel.app/'
+  },
   {
     // 1. SpecShield AI (text taken from the project's README)
     idea: 'Buyers write product specifications (an RFQ) and vendors reply with offers or datasheets. Checking every requirement by hand is slow and easy to get wrong. SpecShield reads both documents, matches each requirement to the vendor\'s claims and produces a scored compliance report.',
@@ -117,11 +141,11 @@ const openProjectDetails = index => {
   panel.showModal();
 };
 
-sec('work', 'Selected work', `<div class="work-heading"><span class="label">Now screening</span><span class="counter">01 / 03</span></div><div class="reel">${map(W,w=>`<video src="/m/${w[3]}${innerWidth<760?'s':''}.mp4" muted loop playsinline preload="none" ${still?'controls':''}></video>`)}</div><div class="caption"></div>`);
+sec('work', 'Selected work', `<div class="work-heading"><span class="label">Now screening</span><span class="counter">01 / ${pad(W.length)}</span></div><div class="reel">${map(W,w=>`<video src="/m/${w[3]}${innerWidth<760?'s':''}.mp4" muted loop playsinline preload="none" ${still?'controls':''}></video>`)}</div><div class="caption"></div>`);
 const films = all('.reel video');
 let cur = -1;
 const reel = p => {
-  const x = p*2;
+  const x = p*(W.length-1);
   films.forEach((v, i) => {
     const d = i-x;
     if(!still)v.style.transform = `translateX(calc(-50% + ${d*108}%)) rotateY(${Math.max(-1,Math.min(1,d))*-40}deg) scale(${1-Math.min(Math.abs(d),1)*.15})`
@@ -130,37 +154,37 @@ const reel = p => {
   if(i!==cur){
     cur = i;
     const w = W[i];
-    $('#work .counter').textContent = `${pad(i+1)} / 03`;
+    $('#work .counter').textContent = `${pad(i+1)} / ${pad(W.length)}`;
     $('.caption').innerHTML = `<span class="label">${w[0]}</span><h3>${w[1]}</h3><p>${w[2]}</p><button>View project ↗</button>`;
     $('.caption button').onclick = () => openProjectDetails(i);
   }
 };
 reel(0);
-pin('work', 1.6, reel);
-ST.create({trigger:'#work', start:'top bottom', end:() => '+='+innerHeight*3.5, onToggle:s => films.forEach(v => s.isActive&&!still?v.play().catch(() => {}):v.pause())});
+pin('work', 2.4, reel);
+ST.create({trigger:'#work', start:'top bottom', end:() => '+='+innerHeight*4.3, onToggle:s => films.forEach(v => s.isActive&&!still?v.play().catch(() => {}):v.pause())});
 
 // CORE PROJECTS: each row = [kind, name, hook, problem, what I built, result, tech stack, GitHub link]
-const P = [['AI compliance platform', 'SpecShield AI', 'Every requirement, checked.', 'Vendor submissions have to be compared with project specifications.', 'A React and FastAPI app with a pipeline for text processing, entity extraction and deviation analysis.', 'Dashboards show compliance scores, flagged issues and structured recommendations.', 'React · FastAPI · REST API · AI/ML · SQL', 'https://github.com/ayushdixit1-av/specshield'],
+const P = [['Project', 'NDR Rescue', 'Failed deliveries, back on track.', 'Calling every customer after a failed delivery is slow.', 'A multilingual chat agent and ops console with FastAPI, Gemini and SQLite.', 'A working prototype where customers confirm delivery changes and each step is logged.', 'Python · FastAPI · Gemini · SQLite · Tailwind CSS', 'https://github.com/Ayushi4206/dellivery-ndr-rescue'], ['AI compliance platform', 'SpecShield AI', 'Every requirement, checked.', 'Vendor submissions have to be compared with project specifications.', 'A React and FastAPI app with a pipeline for text processing, entity extraction and deviation analysis.', 'Dashboards show compliance scores, flagged issues and structured recommendations.', 'React · FastAPI · REST API · AI/ML · SQL', 'https://github.com/ayushdixit1-av/specshield'],
 ['Prediction system', 'Telecom Churn', 'From customer details to insight.', 'Churn predictions need a simple way to enter customer information.', 'A web interface with form handling, numerical input processing and loading states.', 'Users see prediction results and related insights on the page.', 'HTML · CSS · JavaScript · Python · AI/ML', 'https://github.com/tyagishubh-collab/Churn-Prediction1'],
 ['Internship build, FlyRank.ai', 'Streaming Chat AI', 'Answers that arrive as they form.', 'AI replies need to stay readable across turns and become usable results.', 'Chat and Generative UI apps with multi-turn state, progressive rendering and structured tool-output parsing.', 'Output becomes decision scores, findings and recommendations.', 'React · Node.js · Express', 'https://github.com/Ayushi4206/Flyrank-AI']];
-const mock = [['Specification.pdf', 'Extracting entities', 'Compliance score'], ['Customer details', 'Processing inputs', 'Prediction result'], ['Your question', 'Streaming reply', 'Score, findings, next steps']];
-sec('projects', 'Core projects', `<span class="counter">01 / 03</span>${map(P,(p,i)=>`<article><div><span class="label">${p[0]}</span><h2>${p[1]}</h2><em>${p[2]}</em>${map(['The problem','What I built','The result'],(t,j)=>`<div class="story-beat"><span class="label">${t}</span><p>${p[3+j]}</p></div>`)}<div class="dots"><span></span><span></span><span></span></div><small class="label">${p[6]}</small><a class="pill" href="${p[7]}">View on GitHub <span class="pill-arrow">→</span></a></div><figure class="browser-window"><header>● ● ● <span>${p[1]}</span></header>${map(mock[i],(m,j)=>`<div class="mock-step mock-step-${j}"><span class="label">${m}</span><span class="skeleton-line"></span><span class="skeleton-line"></span><span class="skeleton-line"></span></div>`)}</figure></article>`)}<div class="tabs">${map(P,(p,i)=>`<button><span class="tab-number">${pad(i+1)}</span> ${p[1]}</button>`)}</div>`, true);
+const mock = [['Failed delivery', 'Customer chat', 'Delivery updated'], ['Specification.pdf', 'Extracting entities', 'Compliance score'], ['Customer details', 'Processing inputs', 'Prediction result'], ['Your question', 'Streaming reply', 'Score, findings, next steps']];
+sec('projects', 'Core projects', `<span class="counter">01 / ${pad(P.length)}</span>${map(P,(p,i)=>`<article><div><span class="label">${p[0]}</span><h2>${p[1]}</h2><em>${p[2]}</em>${map(['The problem','What I built','The result'],(t,j)=>`<div class="story-beat"><span class="label">${t}</span><p>${p[3+j]}</p></div>`)}<div class="dots"><span></span><span></span><span></span></div><small class="label">${p[6]}</small><a class="pill" href="${p[7]}">View on GitHub <span class="pill-arrow">→</span></a></div><figure class="browser-window"><header>● ● ● <span>${p[1]}</span></header>${map(mock[i],(m,j)=>`<div class="mock-step mock-step-${j}"><span class="label">${m}</span><span class="skeleton-line"></span><span class="skeleton-line"></span><span class="skeleton-line"></span></div>`)}</figure></article>`)}<div class="tabs">${map(P,(p,i)=>`<button><span class="tab-number">${pad(i+1)}</span> ${p[1]}</button>`)}</div>`, true);
 const arts = all('article');
 const show = p => {
-  const i = near(p, 3), j = near(p*3-i, 3);
+  const i = near(p, P.length), j = near(p*P.length-i, 3);
   arts.forEach((a, k) => {
     a.className = k===i?'on':k<i?'up':'';
     ['.story-beat', '.dots span', '.mock-step'].forEach(q => a.querySelectorAll(q).forEach((e, x) => e.classList.toggle('on', x===j)))
   });
-  $('#projects .counter').textContent = `${pad(i+1)} / 03`;
+  $('#projects .counter').textContent = `${pad(i+1)} / ${pad(P.length)}`;
   all('.tabs button').forEach((b, k) => b.classList.toggle('on', k===i))
 };
 show(0);
-const pp = pin('projects', 2.6, show);
-all('.tabs button').forEach((b, i) => b.onclick = () => pp&&scrollTo(0, pp.start+(pp.end-pp.start)*(i/3+.01)));
+const pp = pin('projects', 3.5, show);
+all('.tabs button').forEach((b, i) => b.onclick = () => pp&&scrollTo(0, pp.start+(pp.end-pp.start)*(i/P.length+.01)));
 
 // SKILLS: black = languages/core, b = web, w = data/tools. Edit the comma-separated names
-const S = [['black', 'Java,C,JavaScript,SQL,OOP,DSA,Problem Solving'], ['blue', 'HTML5,CSS3,React.js,Node.js,Express.js,REST APIs,API Integration'], ['white', 'MySQL,Git,GitHub,VS Code,Vite,npm']];
+const S = [['black', 'Java,C,JavaScript,SQL,OOP,DSA,Problem Solving,Python'], ['blue', 'HTML5,CSS3,React.js,Node.js,Express.js,REST APIs,API Integration,FastAPI,Tailwind CSS,Gemini API'], ['white', 'MySQL,Git,GitHub,VS Code,Vite,npm,SQLite,Pytest,Vercel']];
 sec('skills', 'Skills', `<h2>The stack, <em>in your hands</em></h2><p><span class="label">Black: languages and core. Blue: web. White: data and tools.</span></p><p>Push them around, or pick one up</p><div class="skill-pit">${map(S,g=>map(g[1].split(','),n=>`<div class="ball ${g[0]}">${n}</div>`))}</div>`, true);
 const pit = $('.skill-pit'), els = all('.ball');
 let B = [], R, W2, H, held, mx = -999, my = -999, acc = 0, last = [0, 0];
